@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ESSENCE OF LIFE - Perfumeria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#ceacfa;
+      --dark:#121212;
+      --muted:#6b6b6b;
+      --card:#ffffff;
+      --glass: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    body{font-family:Montserrat,system-ui,Arial; margin:0; color:var(--dark); background: linear-gradient(180deg,#fbf7f5 0%, #fff 60%);}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:transparent}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#e0bfb6);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-family:'Playfair Display',serif}
+    nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-weight:600}
+    .cta{background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:48px 6%;}
+    .hero-left h1{font-family:'Playfair Display',serif;font-size:42px;margin:0 0 12px}
+    .hero-left p{color:var(--muted);line-height:1.5}
+    .shop-now{margin-top:20px;display:inline-block;background:#fff;border-radius:12px;padding:12px 18px;box-shadow:0 6px 20px rgba(0,0,0,0.08);text-decoration:none;color:var(--dark);font-weight:700}
+    .hero-right{background:linear-gradient(180deg, rgba(183,122,107,0.12), rgba(224,191,182,0.08));padding:18px;border-radius:16px}
+    .promo{display:flex;flex-direction:column;gap:12px}
+    .promo img{width:100%;border-radius:12px}
+
+    /* Products grid */
+    .container{padding:24px 6% 80px}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 6px 16px rgba(0,0,0,0.06);}
+    .card img{width:100%;height:220px;object-fit:cover;border-radius:8px}
+    .prod-info{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+    .prod-info h3{margin:0;font-size:16px}
+    .price{font-weight:700;color:var(--accent)}
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:700}
+    .btn-outline{border:2px solid var(--accent);color:var(--accent)}
+    .btn-solid{background:var(--accent);color:#fff}
+
+    /* Footer */
+    footer{background:#111; color:#ddd;padding:28px 6%;display:flex;justify-content:space-between;gap:20px}
+    footer a{color:#fff;text-decoration:none}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr; padding:28px 5%}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:600px){
+      .grid{grid-template-columns:1fr}
+      nav a{display:none}
+    }
+
+    /* Simple modal */
+    .modal{position:fixed;left:0;top:0;width:100%;height:100%;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.5)}
+    .modal .box{background:#fff;padding:18px;border-radius:12px;max-width:500px;width:90%}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">EL</div>
+      <div>
+        <div style="font-weight:700">ESSENCE OF LIFE</div>
+        <div style="font-size:12px;color:var(--muted)">Perfumería </div>
+      </div>
+    </div>
+    <nav>
+      <a href="#productos">Productos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+      <a class="cta" href="#">Comprar</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Donde Cada Aroma Cuenta Tu Historia</h1>
+        <p>En Essence of Life creemos que cada aroma guarda una emoción, un momento, una esencia única. Creamos perfumes artesanales con ingredientes de alta calidad, diseñados para destacar tu personalidad y acompañarte en cada etapa de la vida.
+Descubre fragancias que inspiran, enamoran y dejan huella..</p>
+        <a class="shop-now" href="#productos">Ver colección</a>
+      </div>
+      <aside class="hero-right">
+        <div class="promo">
+          <img src="Perfume-Arabe-YARA.webp" alt="Fragancia destacada">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:700">YARA-ROSA DE MUJER</div>
+              <div style="font-size:13px;color:var(--muted)">Edición limitada</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-weight:700;color:var(--accent)">$150.000</div>
+              <a class="btn btn-outline" href="#" onclick="openModal('YARA-ROSA DE MUJER', '150.000')">Comprar</a>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="container" id="productos">
+      <div class="section-title">
+        <h2>Colección</h2>
+        <div style="color:var(--muted)">6 productos disponibles</div>
+      </div>
+
+      <div class="hero">
+        <!-- Card 1 -->
+        <article class="hero-right">
+          <img src="sweetblack.webp" alt="Perfume A">
+          <div class="prod-info">
+            <div>
+              <h3>Sweetblack(50ml) </h3>
+              <div style="font-size:13px;color:var(--muted)"> Perfume de mujer con aroma oriental dulce de larga duración y concentración</div>
+            </div>
+            <div style="text-align:right">
+              <div class="price">$45.000</div>
+              <a class="btn btn-solid" href="#" onclick="openModal('sweetblack','45.000')">Añadir</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="hero-right">
+          <img src="allblack.webp" alt="Perfume B">
+          <div class="prod-info">
+            <div>
+              <h3>All black(90ml)</h3>
+              <div style="font-size:13px;color:var(--muted)">Perfume de hombre con aroma oriental especiada de larga duración y concentración</div>
+            </div>
+            <div style="text-align:right">
+              <div class="price">$62.500</div>
+              <a class="btn btn-outline" href="#" onclick="openModal('All black','62.500')">Añadir</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="hero-right">
+          <img src="miss.webp" alt="Perfume C">
+          <div class="prod-info">
+            <div>
+              <h3>MISS(50ml)</h3>
+              <div style="font-size:13px;color:var(--muted)">Aroma icónico con esencia de la alta perfumería francesa que combina brillantes acentos de frambuesa negra con un fresco y sofisticado boutique de rosas, para un aroma duradero e inolvidable como tú.</div>
+            </div>
+            <div style="text-align:right">
+              <div class="price">$105.000</div>
+              <a class="btn btn-solid" href="#" onclick="openModal('MISS','105.000')">Añadir</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="card">
+          <img src="empire.webp" alt="Perfume D">
+          <div class="prod-info">
+            <div>
+              <h3>EMPIRE(50ml)</h3>
+              <div style="font-size:13px;color:var(--muted)"> Perfume cítrico para hombre de muy alta concentración.</div>
+            </div>
+            <div style="text-align:right">
+              <div class="price">$52.000</div>
+              <a class="btn btn-outline" href="#" onclick="openModal('Empire','52.000')">Añadir</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="hero-right">
+          <img src="VibranzaBlack.webp" alt="Perfume E">
+          <div class="prod-info">
+            <div>
+              <h3>Vibranza Blanc(45ml)</h3>
+              <div style="font-size:13px;color:var(--muted)">Perfume con aroma floral de muy larga duración. Para la mujer atrevida, sensual y auténtica. </div>
+            </div>
+            <div style="text-align:right">
+              <div class="price">$90.000</div>
+              <a class="btn btn-solid" href="#" onclick="openModal('Vibranza Blanc','90.000')">Añadir</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="hero-right">
+          <img src="D´orsay.webp" alt="Perfume F">
+          <div class="prod-info">
+            <div>
+              <h3>D´orsay(90ml)</h3>
+              <div style="font-size:13px;color:var(--muted)">Perfume con aroma herbal de muy larga duración, para hombres elegantes y exitosos.</div>
+            </div>
+            <div style="text-align:right">
+              <div class="price">$98.000</div>
+              <a class="btn btn-outline" href="#" onclick="openModal('D´orsay','98.000')">Añadir</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="modal" class="modal" role="dialog" aria-hidden="true">
+      <div class="box">
+        <h3 id="modal-title">Producto</h3>
+        <p id="modal-price" style="color:var(--muted)"></p>
+        <form id="orderForm">
+          <label style="display:block;margin-top:10px">Cantidad</label>
+          <input type="number" id="qty" value="1" min="1" style="padding:8px;border-radius:8px;border:1px solid #ddd;width:80px">
+          <div style="margin-top:14px;display:flex;gap:8px">
+            <button type="button" onclick="confirmOrder()" class="btn btn-solid">Confirmar</button>
+            <button type="button" onclick="closeModal()" class="btn btn-outline">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <section style="padding:40px 6% 80px" id="nosotros">
+      <h3>Sobre nosotros</h3>
+      <p style="color:var(--muted);max-width:680px">Essence of Life nació del sueño de tres amigas que quisimos crear algo diferente: perfumes que no solo huelan bien, sino que transmitan recuerdos y emociones. Cada fragancia está pensada para que quien la use sienta que lleva consigo una parte de su historia. Envíos a todo el país.</p>
+    </section>
+
+    <section style="padding:0 6% 80px" id="contacto">
+      <h3>Contacto</h3>
+      <form style="max-width:700px;display:grid;gap:10px">
+        <input type="text" placeholder="Nombre" style="padding:12px;border-radius:8px;border:1px solid #ddd">
+        <input type="email" placeholder="Correo" style="padding:12px;border-radius:8px;border:1px solid #ddd">
+        <textarea placeholder="Mensaje" rows="4" style="padding:12px;border-radius:8px;border:1px solid #ddd"></textarea>
+        <button class="btn btn-solid" type="button">Enviar mensaje</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>
+      <div style="font-weight:700;color:#ffffff">Essence Of Life</div>
+      <div style="font-size:13px;color:var(--muted);max-width:360px">Perfumería artesanal • Atención al cliente: +57 300 000 0000 • Bogotá, Colombia</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+      <a href="#">Términos</a>
+      <a href="#">Política de privacidad</a>
+    </div>
+  </footer>
+
+  <script>
+    function openModal(name, price){
+      document.getElementById('modal-title').innerText = name;
+      document.getElementById('modal-price').innerText = 'Precio: $' + price;
+      document.getElementById('modal').style.display = 'flex';
+      document.getElementById('modal').setAttribute('aria-hidden','false');
+    }
+    function closeModal(){
+      document.getElementById('modal').style.display = 'none';
+      document.getElementById('modal').setAttribute('aria-hidden','true');
+    }
+    function confirmOrder(){
+      const name = document.getElementById('modal-title').innerText;
+      const qty = document.getElementById('qty').value;
+      alert('Pedido agregado:\n' + name + '\nCantidad: ' + qty + '\nGracias por tu compra.');
+      closeModal();
+    }
+
+    // Accessible: close modal with Escape
+    document.addEventListener('keydown', (e)=>{
+      if(e.key==='Escape') closeModal();
+    });
+  </script>
+</body>
+</html>
